@@ -14,7 +14,7 @@ class SimilarTest extends TestCase
      */
     protected $similar;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -25,14 +25,14 @@ class SimilarTest extends TestCase
         });
     }
 
-    public function testEmptySimilar(): void
+    public function test_empty_similar(): void
     {
         $group = $this->similar->findOut([]);
 
         self::assertEmpty($group);
     }
 
-    public function testSameLinesSimilar(): void
+    public function test_same_lines_similar(): void
     {
         $group = $this->similar
             ->comparison(function (string $a, string $b) {
@@ -48,7 +48,7 @@ class SimilarTest extends TestCase
         $this->assertCount(2, $group->first());
     }
 
-    public function testSuperfluousWord(): void
+    public function test_superfluous_word(): void
     {
         $group = $this->similar->findOut([
             'Elon Musk gets mixed COVID-19 test results as SpaceX launches astronauts to the ISS',
@@ -62,7 +62,7 @@ class SimilarTest extends TestCase
         self::assertCount(2, $group->first());
     }
 
-    public function testSaveIndex(): void
+    public function test_save_index(): void
     {
         $group = $this->similar->findOut([
             'foo' => 'Elon Musk gets mixed COVID-19 test results as SpaceX launches astronauts to the ISS',
@@ -76,7 +76,7 @@ class SimilarTest extends TestCase
         self::assertArrayHasKey('bar', $group);
     }
 
-    public function testGroupSimilar(): void
+    public function test_group_similar(): void
     {
         $group = $this->similar->findOut([
             'kos' => "Trump acknowledges Biden's win in latest tweet",
@@ -92,7 +92,7 @@ class SimilarTest extends TestCase
         self::assertCount(2, $group['kos']);
     }
 
-    public function testRussianSimilar(): void
+    public function test_russian_similar(): void
     {
         $group = $this->similar->findOut([
             // Group 1
@@ -113,7 +113,7 @@ class SimilarTest extends TestCase
         self::assertCount(4, $group->last());
     }
 
-    public function testKeyClosureSimilar(): void
+    public function test_key_closure_similar(): void
     {
         $group = $this->similar
             ->comparison(function (string $a, string $b, string $keyA, string $keyB) {

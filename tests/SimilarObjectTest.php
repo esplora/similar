@@ -14,7 +14,7 @@ class SimilarObjectTest extends TestCase
      */
     protected $similar;
 
-    public function setUp(): void
+    protected function setUp(): void
     {
 
         parent::setUp();
@@ -26,7 +26,7 @@ class SimilarObjectTest extends TestCase
         });
     }
 
-    public function testObjectSimilar(): void
+    public function test_object_similar(): void
     {
         $group = $this->similar
             ->comparison(function ($a, $b, string $keyA, string $keyB) {
@@ -47,7 +47,7 @@ class SimilarObjectTest extends TestCase
         self::assertEquals((string) $group['baz']['bar'], 'Elon Musk may have Covid-19, should quarantine during SpaceX astronaut launch Sunday');
     }
 
-    public function testSuperfluousObjectWord(): void
+    public function test_superfluous_object_word(): void
     {
         $group = $this->similar->findOut([
             // Group 1
